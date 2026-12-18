@@ -1,14 +1,16 @@
-﻿import React from 'react'
-import { useLocation, Link, Navigate } from 'react-router'
+import type { OrderInfo } from '../type'
+import { Link, Navigate, useLocation } from 'react-router'
 
 const DonePage = () => {
   const location = useLocation()
-  const order = location.state
+  const order = location.state as OrderInfo | null
 
-  if (!order) {
-    return <Navigate to='/' replace />
+  if (!order || !Number.isSafeInteger(order.count) || order.count < 1 ||
+      !Number.isSafeInteger(order.total) || order.total < 0) {
+    return <Navigate to="/" replace />
   }
-  const {count, total} = order
+
+  const { count, total } = order
   return (
     <section className='done'>
       <p className="check">✅</p>

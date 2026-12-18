@@ -1,4 +1,4 @@
-﻿// ===== 오늘의 카페 라우터 실습 - 화면 스타일 (SCSS) =====
+// ===== 오늘의 카페 라우터 실습 - 화면 스타일 (SCSS) =====
 // 색·모서리 같은 값은 index.css의 CSS 변수를 var(--이름)으로 써요.
 // SCSS는 두 가지만 써요.
 //   1) 중첩: .detail { .name { } }  →  .detail .name { }
@@ -203,6 +203,15 @@
 
   .info { flex: 1; }
   .name { margin: 0 0 2px; }
+}
+
+@media (max-width: 380px) {
+  .cart-item {
+    gap: 6px;
+    padding: 8px;
+
+    .thumb { display: none; }
+  }
 }
 .thumb {
   width: 56px;
