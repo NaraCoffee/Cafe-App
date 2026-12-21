@@ -1,14 +1,10 @@
 import { Outlet } from "react-router";
 import Header from "./Header";
 
-type LayoutProps = {
-  cartCount: number;
-};
-
-function Layout({ cartCount }: LayoutProps) {
+function Layout() {
   return (
     <>
-      <Header cartCount={cartCount} />
+      <Header />
       <main className="content">
         <Outlet />
       </main>

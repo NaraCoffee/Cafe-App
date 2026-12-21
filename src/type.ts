@@ -12,5 +12,4 @@ export type Menu = {
 };
 
 export type CartItem = Menu & { count: number };
-export type AddToCart = (menu: Menu, count: number) => void;
 export type OrderInfo = { count: number; total: number };

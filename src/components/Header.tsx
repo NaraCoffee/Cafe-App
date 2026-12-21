@@ -1,11 +1,10 @@
 import { Link, NavLink } from "react-router";
-
-type HeaderProps = {
-  cartCount: number;
-};
+import { useCart } from "../contexts/CartContext";
 
 // 모든 화면 위에 나오는 상단 바 (NavLink = 지금 주소면 active 클래스)
-function Header({ cartCount }: HeaderProps) {
+function Header() {
+  const { cartCount } = useCart();
+
   return (
     <header className="header">
       <h1 className="logo">

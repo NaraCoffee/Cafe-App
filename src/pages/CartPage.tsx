@@ -1,14 +1,9 @@
-import type { CartItem, OrderInfo } from '../type'
+import type { OrderInfo } from '../type'
 import { Link, useNavigate } from 'react-router'
+import { useCart } from '../contexts/CartContext'
 
-type CartPageProps = {
-  cart: CartItem[]
-  onChangeCount: (id: number, delta: 1 | -1) => void
-  onRemove: (id: number) => void
-  onClear: () => void
-}
-
-const CartPage = ({ cart, onChangeCount, onRemove, onClear }: CartPageProps) => {
+const CartPage = () => {
+  const { cart, changeCount, removeFromCart, clearCart } = useCart()
   const navigate = useNavigate()
   const totalCount = cart.reduce((sum, item) => sum + item.count, 0)
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.count, 0)
@@ -16,7 +11,7 @@ const CartPage = ({ cart, onChangeCount, onRemove, onClear }: CartPageProps) => 
   const handleOrder = () => {
     const order: OrderInfo = { count: totalCount, total: totalPrice }
     navigate('/done', { state: order })
-    onClear()
+    clearCart()
   }
 
   if (cart.length === 0) {
@@ -41,15 +36,15 @@ const CartPage = ({ cart, onChangeCount, onRemove, onClear }: CartPageProps) => 
                 <h2 className="name">{item.name}</h2>
                 <p className="option">{item.price.toLocaleString()}원</p>
                 <div className="qty small">
-                  <button aria-label={item.name + ' 수량 줄이기'} onClick={() => onChangeCount(item.id, -1)}>−</button>
+                  <button aria-label={item.name + ' 수량 줄이기'} onClick={() => changeCount(item.id, -1)}>−</button>
                   <span>{item.count}</span>
-                  <button aria-label={item.name + ' 수량 늘리기'} onClick={() => onChangeCount(item.id, 1)}>+</button>
+                  <button aria-label={item.name + ' 수량 늘리기'} onClick={() => changeCount(item.id, 1)}>+</button>
                 </div>
               </div>
               <p className="item-price">
                 {(item.price * item.count).toLocaleString()}원
               </p>
-              <button className="remove-btn" aria-label={item.name + ' 빼기'} onClick={() => onRemove(item.id)}>×</button>
+              <button className="remove-btn" aria-label={item.name + ' 빼기'} onClick={() => removeFromCart(item.id)}>×</button>
             </li>
           ))}
         </ul>
